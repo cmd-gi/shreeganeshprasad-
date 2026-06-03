@@ -1,0 +1,19 @@
+{
+  "name": "Shree Ganesh Prasad Tours & Travels",
+  "short_name": "SGP Tours",
+  "description": "Family-trusted pilgrimage travel across Coastal Karnataka — Dharmasthala, Kukke Subramanya, Murudeshwar & more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F6F2",
+  "theme_color": "#E77A2E",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "categories": ["travel", "religion"],
+  "related_applications": []
+}
