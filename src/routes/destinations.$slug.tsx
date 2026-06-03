@@ -15,17 +15,19 @@ export const Route = createFileRoute("/destinations/$slug")({
     const d = loaderData?.dest;
     if (!d) return { meta: [{ title: `Destination — ${SITE.name}` }] };
     const canonicalUrl = `${SITE_URL}/destinations/${d.slug}`;
+    const seoTitle = `${d.name} Yatra & Taxi Booking — ${SITE.name}`;
+    const seoDesc = `Book a taxi to ${d.name} from Belthangady or Kokkada. ${d.excerpt} Shree Ganesh Prasad Tours & Travels offers standard Ertiga, Innova, and Tempo Travellers.`;
     return {
       meta: [
-        { title: `${d.name} — ${SITE.name}` },
-        { name: "description", content: d.excerpt },
+        { title: seoTitle },
+        { name: "description", content: seoDesc },
         { property: "og:type", content: "article" },
         { property: "og:url", content: canonicalUrl },
-        { property: "og:title", content: d.name },
-        { property: "og:description", content: d.excerpt },
+        { property: "og:title", content: seoTitle },
+        { property: "og:description", content: seoDesc },
         { property: "og:image", content: d.image },
-        { name: "twitter:title", content: d.name },
-        { name: "twitter:description", content: d.excerpt },
+        { name: "twitter:title", content: seoTitle },
+        { name: "twitter:description", content: seoDesc },
       ],
       links: [
         { rel: "canonical", href: canonicalUrl },

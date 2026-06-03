@@ -81,14 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${SITE.name} — Coastal Karnataka Pilgrimage Travel` },
+      { title: `${SITE.name} — Taxi Service & Travel Agency near Dharmasthala` },
       {
         name: "description",
         content:
-          "Family-trusted pilgrimage travel from Kokkada to Dharmasthala, Kukke Subramanya, Murudeshwar, Kollur and the sacred temples of Coastal Karnataka.",
+          "Shree Ganesh Prasad Tours & Travels is a premier taxi service and travel agency in Belthangady & near Dharmasthala. Safe cabs, temple packages, and local car rentals.",
       },
       { name: "author", content: SITE.name },
-      { name: "keywords", content: "pilgrimage travel Karnataka, Dharmasthala yatra, Kukke Subramanya tour, Murudeshwar trip, Coastal Karnataka temple tour, pilgrimage taxi Kokkada, Belthangady tour operator" },
+      { name: "keywords", content: "taxi travel agency near Dharmasthala, travel agency near Dharmasthala, taxi service in Belthangady, cab booking Dharmasthala, travel agency in Belthangady, car rental near Dharmasthala, tour operators in Belthangady, pilgrimage taxi service Karnataka, Kokkada taxi travel agency, Dharmasthala to Kukke Subramanya taxi" },
       { name: "robots", content: "index, follow" },
       { name: "language", content: "English" },
       { name: "theme-color", content: "#E77A2E" },
@@ -102,12 +102,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
       { property: "og:url", content: SITE_URL },
-      { property: "og:title", content: `${SITE.name} — Coastal Karnataka Pilgrimage Travel` },
-      { property: "og:description", content: "Family-trusted pilgrimage travel from Kokkada to Dharmasthala, Kukke Subramanya, Murudeshwar, Kollur and the sacred temples of Coastal Karnataka." },
+      { property: "og:title", content: `${SITE.name} — Taxi & Travel Agency near Dharmasthala` },
+      { property: "og:description", content: "Shree Ganesh Prasad Tours & Travels is a premier taxi service and travel agency in Belthangady & near Dharmasthala. Safe cabs, temple packages, and local car rentals." },
       // Twitter Card
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: `${SITE.name} — Coastal Karnataka Pilgrimage Travel` },
-      { name: "twitter:description", content: "Family-trusted pilgrimage travel across the sacred temples of Coastal Karnataka." },
+      { name: "twitter:title", content: `${SITE.name} — Taxi & Travel Agency near Dharmasthala` },
+      { name: "twitter:description", content: "Safe cabs, temple packages, and local car rentals near Dharmasthala and Belthangady." },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },

@@ -13,19 +13,19 @@ const SITE_URL = "https://shreeganeshprasad.in";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${SITE.name} — The Quiet Path to Devotion` },
+      { title: `Taxi Service & Travel Agency near Dharmasthala & Belthangady — ${SITE.name}` },
       {
         name: "description",
         content:
-          "Family-trusted pilgrimage travel from Kokkada to Dharmasthala, Kukke Subramanya, Murudeshwar, Kollur and the sacred temples of Coastal Karnataka.",
+          "Affordable and reliable taxi service & travel agency in Belthangady and near Dharmasthala. We offer cab bookings, local sightseeing, and temple tour packages.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
-      { property: "og:title", content: `${SITE.name} — Coastal Karnataka Pilgrimage Travel` },
-      { property: "og:description", content: "Family-trusted pilgrimage travel from Kokkada to Dharmasthala, Kukke Subramanya, Murudeshwar and the sacred temples of Coastal Karnataka." },
+      { property: "og:title", content: `Taxi Service & Travel Agency near Dharmasthala & Belthangady` },
+      { property: "og:description", content: "Reliable taxi service and travel agency in Belthangady & near Dharmasthala. Book cabs, airport transfers, and temple tours with local drivers." },
       { property: "og:image", content: IMAGES.heroTemple },
-      { name: "twitter:title", content: `${SITE.name} — The Quiet Path to Devotion` },
-      { name: "twitter:description", content: "Family-trusted pilgrimage travel across Coastal Karnataka." },
+      { name: "twitter:title", content: `Taxi Service & Travel Agency near Dharmasthala & Belthangady` },
+      { name: "twitter:description", content: "Affordable cab bookings, local sightseeing, and temple tour packages in Belthangady & near Dharmasthala." },
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
@@ -64,6 +64,7 @@ function Home() {
     <>
       <Hero />
       <Pillars />
+      <LocalServices />
       <FeaturedDestinations />
       <PackagesStrip />
       <Testimonials />
@@ -283,6 +284,52 @@ function Pillars() {
               <it.icon className="size-6 text-saffron" />
               <h3 className="mt-6 font-serif text-2xl text-ink leading-tight">{it.title}</h3>
               <p className="mt-3 text-ink/65 text-sm leading-relaxed">{it.body}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LocalServices() {
+  const services = [
+    {
+      title: "Taxi Service near Dharmasthala",
+      description: "Conveniently located just 25 km from Sri Kshetra Dharmasthala, we provide direct cab rentals, temple drop-offs, and custom day-trips. Perfect for families looking for a safe, reliable taxi travel agency near Dharmasthala.",
+    },
+    {
+      title: "Car Rentals & Cab Booking in Belthangady",
+      description: "We serve the entire Belthangady Taluk, providing local and outstation cab booking services. Our well-maintained fleet includes Ertiga, Toyota Innova Crysta, and Tempo Travellers to suit groups of all sizes.",
+    },
+    {
+      title: "Coastal Karnataka Tour Packages",
+      description: "Custom pilgrimage itineraries to major shrines including Kukke Subramanya, Mangalore, Kateel, Kollur Mookambika, Murudeshwar, Udupi, and Gokarna. Seamless travel with experienced local drivers who know the roads.",
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-ivory border-t border-ink/5">
+      <div className="max-w-7xl mx-auto px-5 md:px-8">
+        <motion.div {...fade}>
+          <SectionHeading
+            eyebrow="Local Travel Solutions"
+            title="Professional Taxi & Travel Agency Services"
+            subtitle="Based in Kokkada, Belthangady Taluk, we are strategically positioned to serve all your travel and transport requirements near Dharmasthala and across Coastal Karnataka."
+          />
+        </motion.div>
+        <div className="mt-12 grid md:grid-cols-3 gap-8">
+          {services.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="border border-ink/10 p-6 md:p-8 rounded-sm hover:border-gold/50 transition-colors"
+            >
+              <h3 className="font-serif text-xl md:text-2xl text-ink leading-tight">{s.title}</h3>
+              <p className="mt-4 text-ink/65 text-sm md:text-base leading-relaxed">{s.description}</p>
             </motion.div>
           ))}
         </div>
