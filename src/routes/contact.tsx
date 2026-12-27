@@ -107,9 +107,9 @@ function ContactPage() {
       <section className="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
         <div className="lg:col-span-5">
           <span className="eyebrow text-gold-deep">Plan your yatra</span>
-          <h1 className="mt-5 font-serif text-5xl md:text-6xl text-ink leading-[0.98] text-balance">
+          <h1 className="mt-5 font-serif font-extrabold uppercase text-5xl md:text-7xl text-ink leading-[0.92] text-balance">
             Tell us the temple.<br />
-            <span className="italic text-maroon">We'll hold the road.</span>
+            <span className="text-maroon">We'll hold the road.</span>
           </h1>
           <p className="mt-6 text-ink/70 leading-relaxed">
             Fill the form and we'll respond on WhatsApp within the day — usually within the hour

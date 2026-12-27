@@ -28,11 +28,11 @@ export function SiteHeader() {
       <div className="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3 group" aria-label={SITE.name}>
           <Mark />
-          <div className="leading-tight">
-            <div className="font-serif text-[15px] md:text-base font-medium text-ink tracking-tight">
+          <div className="leading-none">
+            <div className="font-serif text-xl md:text-2xl font-extrabold uppercase text-maroon tracking-[-0.01em]">
               {SITE.short}
             </div>
-            <div className="eyebrow text-[9px] text-ink/50 mt-0.5 hidden sm:block">
+            <div className="eyebrow text-[9px] text-ink/55 mt-0.5 hidden sm:block">
               Tours &amp; Travels
             </div>
           </div>
@@ -159,7 +159,7 @@ function NavTab({
     >
       <Link
         to={to}
-        className="block px-4 py-2 text-sm font-medium text-ink/80 hover:text-maroon transition-colors"
+        className="block px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/80 hover:text-maroon transition-colors"
         activeProps={{ className: "text-maroon" }}
       >
         {children}

@@ -54,9 +54,9 @@ function AboutPage() {
       <section className="max-w-7xl mx-auto px-5 md:px-8 pb-20 md:pb-28 grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
         <div className="lg:col-span-7">
           <span className="eyebrow text-gold-deep">Kokkada · Coastal Karnataka</span>
-          <h1 className="mt-5 font-serif text-5xl md:text-7xl text-ink leading-[0.98] text-balance">
+          <h1 className="mt-5 font-serif font-extrabold uppercase text-5xl md:text-7xl lg:text-8xl text-ink leading-[0.92] text-balance">
             Built by one man's<br />
-            <span className="italic text-maroon">devotion to the road.</span>
+            <span className="text-maroon">devotion to the road.</span>
           </h1>
         </div>
         <div className="lg:col-span-5">
@@ -139,7 +139,7 @@ function AboutPage() {
       <section className="bg-ink text-ivory py-20 md:py-28">
         <div className="max-w-3xl mx-auto px-5 md:px-8 text-center">
           <p className="eyebrow text-gold">From the founder</p>
-          <p className="mt-6 font-serif text-2xl md:text-3xl italic leading-[1.4] text-balance">
+          <p className="mt-6 font-serif font-bold uppercase text-2xl md:text-4xl leading-[1.1] text-balance">
             "We do not sell rides. We carry families across sacred ground. The deity
             chooses the timing — we only choose the road."
           </p>

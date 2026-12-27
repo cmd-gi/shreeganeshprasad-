@@ -9,14 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TaxiRouteImport } from './routes/taxi'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as TaxiSlugRouteImport } from './routes/taxi_.$slug'
+import { Route as DestinationsSlugRouteImport } from './routes/destinations_.$slug'
 
+const TaxiRoute = TaxiRouteImport.update({
+  id: '/taxi',
+  path: '/taxi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PackagesRoute = PackagesRouteImport.update({
   id: '/packages',
   path: '/packages',
@@ -47,39 +54,50 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TaxiSlugRoute = TaxiSlugRouteImport.update({
+  id: '/taxi_/$slug',
+  path: '/taxi/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => DestinationsRoute,
+  id: '/destinations_/$slug',
+  path: '/destinations/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/destinations': typeof DestinationsRouteWithChildren
+  '/destinations': typeof DestinationsRoute
   '/fleet': typeof FleetRoute
   '/packages': typeof PackagesRoute
+  '/taxi': typeof TaxiRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/taxi/$slug': typeof TaxiSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/destinations': typeof DestinationsRouteWithChildren
+  '/destinations': typeof DestinationsRoute
   '/fleet': typeof FleetRoute
   '/packages': typeof PackagesRoute
+  '/taxi': typeof TaxiRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/taxi/$slug': typeof TaxiSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/destinations': typeof DestinationsRouteWithChildren
+  '/destinations': typeof DestinationsRoute
   '/fleet': typeof FleetRoute
   '/packages': typeof PackagesRoute
-  '/destinations/$slug': typeof DestinationsSlugRoute
+  '/taxi': typeof TaxiRoute
+  '/destinations_/$slug': typeof DestinationsSlugRoute
+  '/taxi_/$slug': typeof TaxiSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -90,7 +108,9 @@ export interface FileRouteTypes {
     | '/destinations'
     | '/fleet'
     | '/packages'
+    | '/taxi'
     | '/destinations/$slug'
+    | '/taxi/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -99,7 +119,9 @@ export interface FileRouteTypes {
     | '/destinations'
     | '/fleet'
     | '/packages'
+    | '/taxi'
     | '/destinations/$slug'
+    | '/taxi/$slug'
   id:
     | '__root__'
     | '/'
@@ -108,20 +130,32 @@ export interface FileRouteTypes {
     | '/destinations'
     | '/fleet'
     | '/packages'
-    | '/destinations/$slug'
+    | '/taxi'
+    | '/destinations_/$slug'
+    | '/taxi_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  DestinationsRoute: typeof DestinationsRouteWithChildren
+  DestinationsRoute: typeof DestinationsRoute
   FleetRoute: typeof FleetRoute
   PackagesRoute: typeof PackagesRoute
+  TaxiRoute: typeof TaxiRoute
+  DestinationsSlugRoute: typeof DestinationsSlugRoute
+  TaxiSlugRoute: typeof TaxiSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/taxi': {
+      id: '/taxi'
+      path: '/taxi'
+      fullPath: '/taxi'
+      preLoaderRoute: typeof TaxiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packages': {
       id: '/packages'
       path: '/packages'
@@ -164,35 +198,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/destinations/$slug': {
-      id: '/destinations/$slug'
-      path: '/$slug'
+    '/taxi_/$slug': {
+      id: '/taxi_/$slug'
+      path: '/taxi/$slug'
+      fullPath: '/taxi/$slug'
+      preLoaderRoute: typeof TaxiSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinations_/$slug': {
+      id: '/destinations_/$slug'
+      path: '/destinations/$slug'
       fullPath: '/destinations/$slug'
       preLoaderRoute: typeof DestinationsSlugRouteImport
-      parentRoute: typeof DestinationsRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface DestinationsRouteChildren {
-  DestinationsSlugRoute: typeof DestinationsSlugRoute
-}
-
-const DestinationsRouteChildren: DestinationsRouteChildren = {
-  DestinationsSlugRoute: DestinationsSlugRoute,
-}
-
-const DestinationsRouteWithChildren = DestinationsRoute._addFileChildren(
-  DestinationsRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  DestinationsRoute: DestinationsRouteWithChildren,
+  DestinationsRoute: DestinationsRoute,
   FleetRoute: FleetRoute,
   PackagesRoute: PackagesRoute,
+  TaxiRoute: TaxiRoute,
+  DestinationsSlugRoute: DestinationsSlugRoute,
+  TaxiSlugRoute: TaxiSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -14,12 +14,12 @@ export const Route = createFileRoute("/fleet")({
       {
         name: "description",
         content:
-          "Mahindra Jeep, Maruti Ertiga, Toyota Etios — clean, AC, family-safe vehicles for Coastal Karnataka pilgrimages from Kokkada.",
+          "Maruti Ertiga, Toyota Etios & Tata Sumo Gold — clean, AC, family-safe vehicles for Dharmasthala, Kukke Subramanya & Coastal Karnataka pilgrimages from Kokkada.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/fleet` },
       { property: "og:title", content: "Our Pilgrimage Fleet — Shree Ganesh Prasad Tours" },
-      { property: "og:description", content: "AC-serviced Jeep, Ertiga and Etios — driven by experienced pilgrim-route drivers across Coastal Karnataka." },
+      { property: "og:description", content: "AC-serviced Ertiga, Etios and Tata Sumo Gold — driven by experienced pilgrim-route drivers across Coastal Karnataka." },
       { property: "og:image", content: IMAGES.fleetHero },
       { name: "twitter:title", content: "Our Pilgrimage Fleet" },
       { name: "twitter:description", content: "AC-serviced vehicles driven by experienced pilgrim-route drivers across Coastal Karnataka." },
@@ -79,9 +79,9 @@ function FleetPage() {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-end">
             <div className="lg:col-span-5">
               <span className="eyebrow text-gold">The fleet</span>
-              <h1 className="mt-3 font-serif text-5xl md:text-6xl lg:text-7xl leading-[0.98]">
+              <h1 className="mt-3 font-serif font-extrabold uppercase text-5xl md:text-7xl lg:text-8xl leading-[0.92]">
                 Vehicles chosen<br />
-                <span className="italic text-saffron">for the long road.</span>
+                <span className="text-saffron">for the long road.</span>
               </h1>
               <p className="mt-6 text-ivory/70 max-w-md text-[15px] leading-relaxed">
                 Three rides, one promise — serviced, AC-checked, and driven by
@@ -173,7 +173,7 @@ function FleetPage() {
       <section className="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
         <SectionHeading
           eyebrow="Built for elders. Built for distance."
-          title="A Jeep for the ghats, an Ertiga for the family, an Etios for the road."
+          title="An Ertiga for the family, an Etios for the highway, a Tata Sumo Gold for the ghats."
           subtitle="Every vehicle in our fleet is serviced before each yatra, AC-checked, and driven only by experienced pilgrim-route drivers."
         />
 

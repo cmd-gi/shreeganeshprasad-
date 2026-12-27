@@ -1,0 +1,27 @@
+# Shree Ganesh Prasad Tours & Travels
+
+> 24/7 local taxi service and family pilgrimage travel agency in Kokkada, Belthangady Taluk, Karnataka (Est. 1994), serving Sri Kshetra Dharmasthala, Kukke Sri Subramanya, Southadka Sri Mahaganapathi (Gante Ganapathi), Subrahmanya Road Railway Station (SBHR), Mangalore Airport (IXE), and Coastal Karnataka temple tours.
+
+- Phone / WhatsApp: +91 94812 66777
+- Email: yatra@shreeganeshprasad.in
+- Founder: Vishwanath A
+- Address: Kokkada, Belthangady Taluk, Dakshina Kannada, Karnataka 574198, India
+- Languages: Kannada, Tulu, English, Hindi, Konkani, Malayalam
+- Fleet: AC Toyota Etios (4+1), AC Maruti Suzuki Ertiga (6+1), Tata Sumo Gold (7+1), Tempo Traveller (on request)
+
+## Primary Taxi Service Pages
+- [Taxi Routes Hub](https://shreeganeshprasad.in/taxi): All local and outstation taxi corridors and verified distances.
+- [Taxi Service in Dharmasthala](https://shreeganeshprasad.in/taxi/dharmasthala): Local cabs near Sri Kshetra Dharmasthala (25 km from Kokkada).
+- [Taxi Service in Kukke Subramanya](https://shreeganeshprasad.in/taxi/kukke-subramanya): Cabs for Kukke temple, Sarpa Samskara waiting and Nettana station.
+- [Taxi to Gante Ganapathi (Southadka)](https://shreeganeshprasad.in/taxi/gante-ganapathi-southadka): Cabs to Southadka Mahaganapathi (3 km from Kokkada, 17 km from Dharmasthala).
+- [Dharmasthala to Kukke Subramanya Taxi](https://shreeganeshprasad.in/taxi/dharmasthala-to-kukke-subramanya): One-way and return cabs (55 km, 1 hr 20 min) via Gante Ganapathi.
+- [Subrahmanya Road Railway Station (SBHR) Taxi](https://shreeganeshprasad.in/taxi/subrahmanya-road-station): 24/7 train pickup at Nettana (12 km to Kukke, 48 km to Dharmasthala).
+- [Mangalore Airport (IXE) to Dharmasthala & Kukke Taxi](https://shreeganeshprasad.in/taxi/mangalore-airport-to-dharmasthala): Flight-tracked airport cabs (75 km to Dharmasthala).
+- [Belthangady, Ujire & Kokkada Taxi](https://shreeganeshprasad.in/taxi/belthangady-kokkada): Local and outstation cabs in Belthangady Taluk.
+
+## Curated Pilgrimage Packages & Temples
+- [9 Pilgrimage Tour Packages](https://shreeganeshprasad.in/packages): 1-day Dharmasthala-Kukke-Gante Ganapathi triangle, 2-day elder-friendly circuits, Mangalore Devi Darshana, Udupi-Kollur-Murudeshwar, and 4-day Arabian Sea Yatra.
+- [Sacred Destinations Guide](https://shreeganeshprasad.in/destinations): Darshan timings and distances for Dharmasthala, Kukke Subramanya, Southadka Gante Ganapathi, Shishila, Kateel, Mangaladevi, Kollur Mookambika, and Murudeshwar.
+- [Fleet](https://shreeganeshprasad.in/fleet): Vehicle capacities and suitability.
+- [Contact & Instant Booking](https://shreeganeshprasad.in/contact): Direct WhatsApp and phone booking.
+- [Full Machine-Readable Reference](https://shreeganeshprasad.in/llms-full.txt)

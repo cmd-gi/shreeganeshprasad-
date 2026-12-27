@@ -13,7 +13,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { FloatingContact } from "@/components/site/FloatingContact";
 import { Toaster } from "@/components/ui/sonner";
-import { SITE } from "@/data/site";
+import { FLEET, PACKAGES, SITE, SITE_URL } from "@/data/site";
 import logoAsset from "@/assets/local/sgp-logo.svg";
 import { ThemeProvider } from "@/lib/theme";
 
@@ -74,50 +74,48 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const SITE_URL = "https://shreeganeshprasad.in";
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${SITE.name} — Taxi Service & Travel Agency near Dharmasthala` },
+      {
+        title: `Taxi in Dharmasthala, Kukke Subramanya & Gante Ganapathi — ${SITE.name}`,
+      },
       {
         name: "description",
         content:
-          "Shree Ganesh Prasad Tours & Travels is a premier taxi service and travel agency in Belthangady & near Dharmasthala. Safe cabs, temple packages, and local car rentals.",
+          "Book 24/7 AC taxi service in Dharmasthala, Kukke Subramanya & Southadka Gante Ganapathi. Shree Ganesh Prasad Tours & Travels (Kokkada, Est. 1994) offers Ertiga, Etios & Tata Sumo Gold cabs, Subrahmanya Road station & Mangalore Airport transfers.",
       },
       { name: "author", content: SITE.name },
-      { name: "keywords", content: "taxi travel agency near Dharmasthala, travel agency near Dharmasthala, taxi service in Belthangady, cab booking Dharmasthala, travel agency in Belthangady, car rental near Dharmasthala, tour operators in Belthangady, pilgrimage taxi service Karnataka, Kokkada taxi travel agency, Dharmasthala to Kukke Subramanya taxi" },
-      { name: "robots", content: "index, follow" },
+      {
+        name: "keywords",
+        content:
+          "taxi in Dharmasthala, taxi in Kukke Subramanya, Gante Ganapathi taxi, Southadka Mahaganapathi taxi, Dharmasthala to Kukke Subramanya cab, Subrahmanya Road railway station taxi, Mangalore airport to Dharmasthala taxi, Belthangady taxi service, Kokkada travels, Coastal Karnataka temple tour packages",
+      },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "language", content: "English" },
       { name: "theme-color", content: "#E77A2E" },
-      // Geo / local SEO
+      // Geo / Local SEO
       { name: "geo.region", content: "IN-KA" },
-      { name: "geo.placename", content: "Kokkada, Karnataka, India" },
+      { name: "geo.placename", content: "Kokkada, Dharmasthala, Belthangady, Karnataka, India" },
       { name: "geo.position", content: "12.8547;75.3672" },
       { name: "ICBM", content: "12.8547, 75.3672" },
-      // Open Graph
+      // Open Graph defaults
       { property: "og:site_name", content: SITE.name },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:title", content: `${SITE.name} — Taxi & Travel Agency near Dharmasthala` },
-      { property: "og:description", content: "Shree Ganesh Prasad Tours & Travels is a premier taxi service and travel agency in Belthangady & near Dharmasthala. Safe cabs, temple packages, and local car rentals." },
-      // Twitter Card
+      // Twitter Card defaults
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: `${SITE.name} — Taxi & Travel Agency near Dharmasthala` },
-      { name: "twitter:description", content: "Safe cabs, temple packages, and local car rentals near Dharmasthala and Belthangady." },
     ],
     links: [
-      { rel: "canonical", href: SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://fonts.googleapis.com" },
       { rel: "dns-prefetch", href: "https://fonts.gstatic.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: logoAsset },
@@ -129,14 +127,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": ["TravelAgency", "LocalBusiness"],
+          "@type": ["TaxiService", "TravelAgency", "LocalBusiness"],
           "@id": `${SITE_URL}/#business`,
           name: SITE.name,
+          alternateName: ["Shree Ganesh Prasad Travels", "SGP Tours Kokkada", "Dharmasthala Kukke Taxi"],
           url: SITE_URL,
           telephone: SITE.phone,
           email: SITE.email,
           foundingDate: String(SITE.established),
-          description: "Family-trusted pilgrimage travel service from Kokkada covering Dharmasthala, Kukke Subramanya, Murudeshwar, Kollur and all sacred temples of Coastal Karnataka.",
+          founder: {
+            "@type": "Person",
+            name: SITE.founder,
+          },
+          description:
+            "Trusted 24/7 taxi service and pilgrimage travel agency in Kokkada (Est. 1994) serving Sri Kshetra Dharmasthala, Kukke Subramanya, Southadka Sri Mahaganapathi (Gante Ganapathi), Subrahmanya Road Railway Station, Mangalore Airport (IXE), and all Coastal Karnataka temples.",
           address: {
             "@type": "PostalAddress",
             streetAddress: "Kokkada",
@@ -147,21 +151,66 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           },
           geo: {
             "@type": "GeoCoordinates",
-            latitude: 12.8547,
-            longitude: 75.3672,
+            latitude: SITE.coordinates.lat,
+            longitude: SITE.coordinates.lng,
           },
-          areaServed: {
-            "@type": "State",
-            name: "Karnataka",
-          },
+          areaServed: [
+            { "@type": "Place", name: "Sri Kshetra Dharmasthala, Karnataka" },
+            { "@type": "Place", name: "Kukke Subramanya, Karnataka" },
+            { "@type": "Place", name: "Southadka Sri Mahaganapathi (Gante Ganapathi), Kokkada" },
+            { "@type": "Place", name: "Subrahmanya Road Railway Station (Nettana / SBHR)" },
+            { "@type": "Place", name: "Kokkada, Belthangady Taluk" },
+            { "@type": "Place", name: "Ujire & Belthangady, Karnataka" },
+            { "@type": "Place", name: "Mangaluru International Airport (IXE)" },
+            { "@type": "Place", name: "Kateel, Udupi, Kollur Mookambika & Murudeshwar" },
+          ],
+          knowsAbout: [
+            "Taxi service in Dharmasthala",
+            "Taxi service in Kukke Subramanya",
+            "Southadka Gante Ganapathi temple cabs",
+            "Dharmasthala to Kukke Subramanya cab booking",
+            "Subrahmanya Road railway station pickup",
+            "Mangalore airport to Dharmasthala taxi",
+            "Coastal Karnataka temple tour packages",
+          ],
+          availableLanguage: SITE.languages,
           openingHoursSpecification: {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-            opens: "06:00",
-            closes: "21:00",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday",
+            ],
+            opens: "00:00",
+            closes: "23:59",
           },
           priceRange: "₹₹",
-          sameAs: [],
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Dharmasthala, Kukke Subramanya & Coastal Karnataka Taxi Packages",
+            itemListElement: [
+              ...PACKAGES.slice(0, 6).map((p) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "TouristTrip",
+                  name: p.name,
+                  description: p.summary,
+                },
+              })),
+              ...FLEET.map((v) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: `${v.name} Taxi Hire`,
+                  description: v.notes,
+                },
+              })),
+            ],
+          },
         }),
       },
     ],
@@ -174,7 +223,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <HeadContent />
       </head>
