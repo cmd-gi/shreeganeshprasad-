@@ -21,7 +21,12 @@ export default defineConfig({
     tanstackStart({
       server: { entry: "src/server.ts" },
     }),
-    nitro(),
+    nitro({
+      compatibilityDate: "2026-01-01",
+      cloudflare: {
+        nodeCompat: true,
+      },
+    }),
     viteReact(),
   ],
 });
